@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 6: Quote Finder</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <h1> Quote Finder </h1>
+
+
+  <form action="/searchByKeyword" method="GET">
+    Keyword: <input type="text" name="keyword">
+    <button> Search by Keyword </button>
+  </form> <br><br>
+  <% if (typeof error !=='undefined' ) { %>
+    <p style="color:red;">
+      <p class="error"></p><%= error %>
+    </p>
+    <% } %>
+
+      <form action="/searchByAuthor" method="GET">
+        Author:
+        <select name="authorId">
+
+          <% for (let i of authors) {%>
+
+            <option value="<%= i.authorId %>">
+              <%= i.firstName %>
+                <%= i.lastName %>
+            </option>
+
+            <% } %>
+        </select>
+
+        <button> Search by Authors </button>
+      </form>
+
+      <form action="/searchByCategory" method="GET">
+        Category:
+        <select name="category">
+          <% for (let c of categories) { %>
+            <option value="<%= c.category %>">
+              <%= c.category %>
+            </option>
+            <% } %>
+        </select>
+        <button>Search by Category</button>
+      </form>
+
+
+
+      <form action="/searchByLikes" method="GET">
+        Min Likes: <input type="number" name="min">
+        Max Likes: <input type="number" name="max">
+        <button>Search by Likes</button>
+      </form>
+
+
+
+
+</body>
+
+</html>

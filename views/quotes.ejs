@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 6: Quotes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <h1 class="text-center"> Famous Quotes </h1>
+
+    <nav class="text-center"> <a href="/"> Home </a></nav>
+
+    <div class="container">
+
+        <% for (let i of rows) { %>
+            <div class="card">
+            <i class="fs-5">
+               
+                <%= i.quote %>
+            </i><br>
+            <a href="#" class="authorNames" authorId="<%= i.authorId %>">
+                <%= i.firstName %>
+                    <%= i.lastName %>
+            </a><br><br>
+            </div> 
+            <% } %>
+            
+
+    </div>
+    <dialog id="authorModal">
+        <div id="authorInfo">
+            <button id="closedModel">Close</button>
+
+            <h1 id="authorName"></h1>
+            <img id="authorPicture" width="300">
+        </div>
+    </dialog>
+
+    <script>
+        let authorLinks = document.querySelectorAll(".authorNames");
+        for (let i of authorLinks) {
+            i.addEventListener("click", displayAuthorInfo);
+        }
+        async function displayAuthorInfo() {
+            let authorId = this.getAttribute("authorId");
+            //alert("displaying author info..."+ authorId)
+            let url = "/api/author/" + authorId;
+            let response = await fetch(url);
+            let data = await response.json();
+            //console.log(data[0].firstName);
+            document.querySelector("#authorName").textContent =
+                data[0].firstName + " " + data[0].lastName;
+            document.querySelector("#authorPicture").src = data[0].portrait;
+            document.querySelector("#authorModal").showModal();
+            document.querySelector("#closedModel").addEventListener("click", () => {
+                document.querySelector("#authorModal").close();
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>
